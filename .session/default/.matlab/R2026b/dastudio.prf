@@ -1,0 +1,20 @@
+#
+#DAStudio Preference File
+#
+
+
+[DAStudio DDG]
+DDGFontSize=10
+
+[GLUEEditorPreferences]
+FirstTimeScrollNotification=0
+FirstTimeSimulinkPortMoveTool=1
+
+[General]
+MatlabRelease=2026b
+
+[LibraryBrowser2]
+LBRecentName0=simulink/Math Operations/Gain
+LBRecentName1=simulink/Math Operations/Add
+LBRecentName2=simulink/Ports & Subsystems/In1
+
