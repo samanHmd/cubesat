@@ -3,3 +3,5 @@ slprj/
 *.asv
 *.mex*
 *.slxc
+
+.session/
