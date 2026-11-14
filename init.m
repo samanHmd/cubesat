@@ -6,8 +6,8 @@
 
 % Initial position vector (km)
 r0 = [6878.137; 0; 0];
-
-
+tau = 0.01;
+m_max = 0.05;
 
 
 % Earth's gravitational parameter (km^3/s^2)
