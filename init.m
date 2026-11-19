@@ -3,7 +3,6 @@
 % =========================================================================
 
 %% 1. Orbital Initial Conditions & Constants
-
 % Initial position vector (km)
 r0 = [6878.137; 0; 0];
 tau = 0.01;
@@ -51,7 +50,7 @@ tau0 = [0;
     0];
 
 m_hat = [0;0;1];
-k = 7.9e6; %t*km^3
+k_mag = 7.9e6; %t*km^3
 
 %% 5. Simulation Configuration
 
