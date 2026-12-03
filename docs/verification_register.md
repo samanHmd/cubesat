@@ -1,0 +1,33 @@
+
+# CubeSat ADCS — Verification Register
+
+This document tracks simulation verification activities,
+recorded results, and remaining validation work.
+
+## Test Register
+
+| Test ID | Description | Status | Evidence |
+|---|---|---|---|
+| ORB-001 | Orbital energy and angular momentum conservation | Previously checked | Not archived |
+| ATT-001 | Quaternion norm consistency | Previously checked | Not archived |
+| MAG-001 | Magnetic-field magnitude preservation between frames | Previously checked | Not archived |
+| MTQ-001 | Magnetorquer saturation characterization | Complete | [Report](MTQ-001_saturation_characterization.md) |
+| MTQ-002 | Magnetorquer torque orthogonality | Previously checked | Not archived |
+| DET-001 | Nominal B-dot detumbling completion | PASS | [Report](DET-001_nominal_detumbling.md) |
+| DET-002 | Detumbling under different initial conditions | Pending | — |
+| NUM-001 | Numerical solver convergence | Pending | — |
+
+## Status Definitions
+
+- PASS: Acceptance criteria met with archived evidence.
+- Complete: Analysis finished and evidence archived.
+- Previously checked: Tested during development, but formal evidence has not been archived.
+- Pending: Formal verification has not been completed.
+
+## Next Actions
+
+1. Archive evidence for previously checked physics tests.
+2. Automate remaining verification tests.
+3. Evaluate robustness across different initial conditions.
+4. Perform numerical convergence testing.
+5. Prepare the final engineering verification report.
