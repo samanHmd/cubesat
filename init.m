@@ -52,6 +52,11 @@ tau0 = [0;
 m_hat = [0;0;1];
 k_mag = 7.9e6; %t*km^3
 
+% Default B-dot gain (allow test scripts to override it)
+if ~exist('K_B','var') || isempty(K_B)
+    K_B = 4.43e-5;
+end
+
 %% 5. Simulation Configuration
 
 % Relative solver tolerance
