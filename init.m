@@ -68,19 +68,7 @@ MAG_on = 1;
 
 %% 6. Apply Solver Settings to Simulink Model
 
-if bdIsLoaded(model_name)
 
-    set_param(model_name, ...
-        'Solver',     'ode15s', ...
-        'SolverType', 'Variable-step', ...
-        'RelTol',     num2str(rel_tol));
-
-    disp(['[init.m] Configuration successfully applied to ', model_name]);
-
-else
-    disp(['[init.m] Variables loaded. Open ', model_name, ...
-        '.slx to apply solver settings.']);
-end
 
 
 
