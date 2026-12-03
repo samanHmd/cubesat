@@ -27,7 +27,14 @@ velocity below 0.01 rad/s for at least 300 seconds.
 tests/test_detumbling_completion.m
 
 ## Evidence
-Angular-velocity plot: To be archived.
+![Nominal B-dot Detumbling](../results/DET-001_omega_norm.png)
+
+- [Simulation data](../results/DET-001_data.mat)
+- [Editable MATLAB figure](../results/DET-001_omega_norm.fig)
+- Test script: `tests/test_detumbling_completion.m`
+
+The simulation ran for 75,000 seconds.
+The detumbling completion criterion was met at 74,968.5 seconds.
 
 ## Limitations
 Result applies to the nominal simulation configuration.
