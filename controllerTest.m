@@ -1,4 +1,4 @@
-out = sim('cubeSat','StopTime','36000');
+out = sim('cubeSat','StopTime','75000');
 
 ts = out.logsout.getElement('omega_norm').Values;
 
@@ -6,7 +6,7 @@ t = double(ts.Time(:));
 w = double(squeeze(ts.Data));
 w = w(:);
 
-% Detumbling requirements
+% De-tumbling requirements
 target = 0.01;       % rad/s
 holdTime = 300;      % seconds
 

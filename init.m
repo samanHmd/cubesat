@@ -55,7 +55,7 @@ k_mag = 7.9e6; %t*km^3
 %% 5. Simulation Configuration
 
 % Relative solver tolerance
-rel_tol = 1e-9;
+rel_tol = 1e-6;
 
 % Simulink model name
 model_name = 'cubeSat';
@@ -71,7 +71,7 @@ MAG_on = 1;
 if bdIsLoaded(model_name)
 
     set_param(model_name, ...
-        'Solver',     'ode45', ...
+        'Solver',     'ode15s', ...
         'SolverType', 'Variable-step', ...
         'RelTol',     num2str(rel_tol));
 
