@@ -12,7 +12,7 @@ recorded results, and remaining validation work.
 | ATT-001 | Quaternion norm consistency | Conditional PASS | [Report](ATT-001_quaternion_norm.md) |
 | MAG-001 | Magnetic-field magnitude preservation between frames | PASS | [Report](MAG-001_magnetic_field_magnitude.md) |
 | MTQ-001 | Magnetorquer saturation characterization | Complete | [Report](MTQ-001_saturation_characterization.md) |
-| MTQ-002 | Magnetorquer torque orthogonality | Previously checked | Not archived |
+| MTQ-002 | Magnetorquer torque orthogonality | PASS | [Report](MTQ-002_magnetorquer_orthogonality.md) |
 | DET-001 | Nominal B-dot detumbling completion | PASS | [Report](DET-001_nominal_detumbling.md) |
 | DET-002 | Detumbling under different initial conditions | Pending | — |
 | NUM-001 | Numerical solver convergence | Pending | — |
