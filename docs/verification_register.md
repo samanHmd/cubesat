@@ -13,9 +13,9 @@ recorded results, and remaining validation work.
 | MAG-001 | Magnetic-field magnitude preservation between frames | PASS | [Report](MAG-001_magnetic_field_magnitude.md) |
 | MTQ-001 | Magnetorquer saturation characterization | Complete | [Report](MTQ-001_saturation_characterization.md) |
 | MTQ-002 | Magnetorquer torque orthogonality | PASS | [Report](MTQ-002_magnetorquer_orthogonality.md) |
-| DET-001 | Nominal B-dot detumbling completion | CONDITIONALLY VERIFIED | [Report](DET-001_nominal_detumbling.md) | Passes under baseline solver settings; completion time near 0.01 rad/s threshold is solver-sensitive.
+| DET-001 | Nominal B-dot detumbling completion | Conditional PASS | [Report](DET-001_nominal_detumbling.md) — Baseline passes; completion time is solver-sensitive |
 | DET-002 | Detumbling under different initial conditions | PASS | [Report](DET-002_initial_conditions.md) |
-| NUM-001 | Numerical solver convergence | Pending | — |
+| NUM-001 | Numerical solver convergence | OPEN | [Report](NUM-001_numerical_convergence.md) — One-orbit convergence observed; long-duration detumbling completion remains solver-sensitive |
 
 ## Status Definitions
 
@@ -24,6 +24,7 @@ recorded results, and remaining validation work.
 - Previously checked: Tested during development, but formal evidence has not been archived.
 - Pending: Formal verification has not been completed.
 - Conditional PASS: Acceptance criteria met under a specified test configuration, but not under the model's default configuration. See the test report for details.
+- OPEN: Verification partially completed, with evidence archived, but unresolved findings prevent final acceptance.
 
 ## Next Actions
 
