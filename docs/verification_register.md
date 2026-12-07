@@ -10,7 +10,7 @@ recorded results, and remaining validation work.
 |---|---|---|---|
 | ORB-001 | Orbital energy and angular momentum conservation | PASS | [Report](ORB-001_orbital_conservation.md) |
 | ATT-001 | Quaternion norm consistency | Conditional PASS | [Report](ATT-001_quaternion_norm.md) |
-| MAG-001 | Magnetic-field magnitude preservation between frames | Previously checked | Not archived |
+| MAG-001 | Magnetic-field magnitude preservation between frames | PASS | [Report](MAG-001_magnetic_field_magnitude.md) |
 | MTQ-001 | Magnetorquer saturation characterization | Complete | [Report](MTQ-001_saturation_characterization.md) |
 | MTQ-002 | Magnetorquer torque orthogonality | Previously checked | Not archived |
 | DET-001 | Nominal B-dot detumbling completion | PASS | [Report](DET-001_nominal_detumbling.md) |
