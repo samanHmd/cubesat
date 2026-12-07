@@ -5,3 +5,5 @@ slprj/
 *.slxc
 
 .session/
+
+/git_metadata_backup/
