@@ -9,7 +9,7 @@ recorded results, and remaining validation work.
 | Test ID | Description | Status | Evidence |
 |---|---|---|---|
 | ORB-001 | Orbital energy and angular momentum conservation | PASS | [Report](ORB-001_orbital_conservation.md) |
-| ATT-001 | Quaternion norm consistency | Previously checked | Not archived |
+| ATT-001 | Quaternion norm consistency | Conditional PASS | [Report](ATT-001_quaternion_norm.md) |
 | MAG-001 | Magnetic-field magnitude preservation between frames | Previously checked | Not archived |
 | MTQ-001 | Magnetorquer saturation characterization | Complete | [Report](MTQ-001_saturation_characterization.md) |
 | MTQ-002 | Magnetorquer torque orthogonality | Previously checked | Not archived |
@@ -23,6 +23,7 @@ recorded results, and remaining validation work.
 - Complete: Analysis finished and evidence archived.
 - Previously checked: Tested during development, but formal evidence has not been archived.
 - Pending: Formal verification has not been completed.
+- Conditional PASS: Acceptance criteria met under a specified test configuration, but not under the model's default configuration. See the test report for details.
 
 ## Next Actions
 
