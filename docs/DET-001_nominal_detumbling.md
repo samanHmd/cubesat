@@ -39,3 +39,11 @@ The detumbling completion criterion was met at 74,968.5 seconds.
 ## Limitations
 Result applies to the nominal simulation configuration.
 Robustness and numerical convergence tests remain pending.
+
+## Numerical robustness note
+
+A follow-up solver-sensitivity check was performed near the 0.01 rad/s detumbling threshold.
+The default configuration (ode15s, RelTol = 1e-6) satisfied the completion criterion, with the angular speed remaining below the target for more than 300 s.
+A tightened solver configuration produced a very similar trajectory, but the response hovered around the threshold and did not remain below it long enough to satisfy the same completion rule.
+
+Conclusion: the nominal B-dot controller demonstrates detumbling behavior, but the exact completion time at the 0.01 rad/s threshold is numerically sensitive.
