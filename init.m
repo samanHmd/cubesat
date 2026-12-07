@@ -17,8 +17,13 @@ v0 = [0; sqrt(mu/r0(1)); 0];
 
 %% 2. Attitude Initial Conditions
 
-% Initial angular velocity vector (rad/s)
+% Default initial angular velocity (rad/s)
 w0 = [0.2; 0.3; 0.4];
+
+% Optional override for verification experiments
+if exist('w0_override','var') && ~isempty(w0_override)
+    w0 = w0_override(:);
+end
 
 % Initial quaternion [q1 q2 q3 q4]^T
 % Scalar-last convention
