@@ -8,7 +8,7 @@ recorded results, and remaining validation work.
 
 | Test ID | Description | Status | Evidence |
 |---|---|---|---|
-| ORB-001 | Orbital energy and angular momentum conservation | Previously checked | Not archived |
+| ORB-001 | Orbital energy and angular momentum conservation | PASS | [Report](ORB-001_orbital_conservation.md) |
 | ATT-001 | Quaternion norm consistency | Previously checked | Not archived |
 | MAG-001 | Magnetic-field magnitude preservation between frames | Previously checked | Not archived |
 | MTQ-001 | Magnetorquer saturation characterization | Complete | [Report](MTQ-001_saturation_characterization.md) |
