@@ -1,0 +1,3 @@
+Configuration,CompletionTime_s,LongestHold_s,FinalSpeed_rad_s
+baseline,75360,4940,0.00850022340929792
+tight,75360,4940,0.00850027702043746

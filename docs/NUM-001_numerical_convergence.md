@@ -170,3 +170,74 @@ The current default solver configuration produces substantially different attitu
 The evidence supports further evaluation of solver accuracy before selecting permanent solver settings or treating the reported detumbling completion times as numerically robust.
 
 NUM-001 should therefore remain open for final acceptance pending resolution of these limitations.
+
+
+## Additional Investigation — ode45 Solver
+
+### Quaternion Integration
+
+At RelTol = 1e-6 and AbsTol = auto, the maximum
+quaternion norm-squared errors over 600 seconds were:
+
+| Solver | Maximum error |
+|---|---:|
+| ode15s | 2.660674e-3 |
+| ode23t | 2.863734e-4 |
+| ode45 | 2.307043e-13 |
+
+For ode45 over 5,677 seconds, the maximum error
+was 1.754819e-12.
+
+### One-Orbit Numerical Convergence
+
+Comparing ode45 at RelTol = 1e-6 against
+RelTol = 1e-9, AbsTol = 1e-11:
+
+- Maximum attitude disagreement: 0.000430 deg
+- Maximum angular velocity difference: 4.032334e-7 rad/s
+
+### Extended Detumbling Verification
+
+Initial angular velocity: [0.2; 0.3; 0.4] rad/s
+B-dot gain: 4.43e-5
+Simulation duration: 80,000 seconds
+Output sampling interval: 10 seconds
+
+| Metric | Baseline | Tightened |
+|---|---:|---:|
+| Solver | ode45 | ode45 |
+| RelTol | 1e-6 | 1e-8 |
+| AbsTol | auto | 1e-10 |
+| Minimum angular speed (rad/s) | 0.00832588 | 0.00832590 |
+| Final angular speed (rad/s) | 0.00850022 | 0.00850028 |
+| Longest sampled hold (s) | 4940 | 4940 |
+| Completion time (s) | 75360 | 75360 |
+
+Maximum angular-speed disagreement between the two
+extended simulations: 6.122870e-8 rad/s.
+
+### Interpretation
+
+The ode45 simulations demonstrate substantially improved
+quaternion norm preservation and close numerical agreement
+under the tested solver tolerances.
+
+The B-dot controller satisfies the 300-second sampled
+detumbling hold criterion within 80,000 seconds.
+
+The original 75,000-second acceptance window remains
+insufficient for the converged ode45 result.
+
+### Evidence Limitations
+
+These results were recorded from MATLAB console output.
+The extended simulation datasets were not preserved
+between MATLAB Online sessions.
+
+The reported completion time is based on 10-second
+output sampling, not continuous-time threshold verification.
+
+The saved model's default solver remains unchanged.
+
+NUM-001 remains OPEN pending reproducible data archival,
+final solver selection, and regression verification.
