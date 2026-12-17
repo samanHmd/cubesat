@@ -338,6 +338,42 @@ agreement, but continuous-time detumbling threshold
 compliance and broader regression verification remain
 outstanding.
 
+### 5.10 Physics Regression Verification — ode45
+
+Following the change to the default ode45 solver, five
+verification activities were repeated or reevaluated
+using the updated numerical configuration.
+
+| Test | ode45 result | Status |
+|---|---|---|
+| ORB-001 | Energy error 1.218733e-13; angular momentum error 6.100295e-14 | PASS |
+| ATT-001 | Maximum quaternion norm-squared error 1.991296e-12 (baseline); 2.462475e-13 (tight) over 80,000 s | PASS |
+| MAG-001 | Maximum magnetic-field magnitude error 5.347686e-16 | PASS |
+| MTQ-001 | Saturation characteristics reproduced for both controller gains | Complete |
+| MTQ-002 | Maximum normalized orthogonality error 2.118803e-16 | PASS |
+
+For MTQ-001, the ode45 saturation percentages were:
+
+| B-dot gain | X | Y | Z |
+|---|---:|---:|---:|
+| 2e-5 | 48.833% | 49.387% | 14.112% |
+| 4.43e-5 | 78.473% | 78.519% | 26.037% |
+
+The largest difference from the original ode15s
+saturation measurements was 0.264 percentage points.
+
+All five regression activities produced acceptable
+results under the updated solver configuration.
+
+The original ode15s verification evidence remains
+archived separately.
+
+The new regression datasets were archived in
+commit 92336d7.
+
+Detumbling robustness and remaining numerical
+verification activities require separate assessment.
+
 ## 6. Open Engineering Issues
 
 The following items require further investigation before the simulation can be considered fully verified.
