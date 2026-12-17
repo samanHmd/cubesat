@@ -15,7 +15,7 @@ recorded results, and remaining validation work.
 | MTQ-002 | Magnetorquer torque orthogonality | PASS | [Report](MTQ-002_magnetorquer_orthogonality.md) |
 | DET-001 | Nominal B-dot detumbling completion | Conditional PASS | [Report](DET-001_nominal_detumbling.md) — Baseline passes; completion time is solver-sensitive |
 | DET-002 | Detumbling under different initial conditions | PASS | [Report](DET-002_initial_conditions.md) |
-| NUM-001 | Numerical solver convergence | OPEN | [Report](NUM-001_numerical_convergence.md) — One-orbit convergence observed; long-duration detumbling completion remains solver-sensitive |
+| NUM-001 | Numerical solver convergence | OPEN | [Report](NUM-001_numerical_convergence.md) — ode45 demonstrated one-orbit convergence and consistent 80,000-second detumbling results at two tolerances. Completion time: 75,360 s; maximum angular-speed difference: 6.122870e-8 rad/s. Continuous-time threshold verification and final solver selection remain pending. |
 
 ## Status Definitions
 
