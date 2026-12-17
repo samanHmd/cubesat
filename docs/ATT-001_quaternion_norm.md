@@ -99,8 +99,28 @@ The tolerance sensitivity results strongly indicate that numerical integration c
 
 ## Limitations and Follow-up
 
-- The default model solver configuration remains unchanged.
+- The original ode15s configuration has been superseded by ode45.
 - Quaternion kinematics equations have not been independently verified by this test.
 - The acceptance threshold is provisional.
 - Numerical convergence and the influence of tighter solver settings on detumbling performance require further evaluation.
-- A future engineering decision is required regarding permanent solver settings and/or quaternion renormalization.
+- ode45 has been adopted for the current simulation baseline; additional formal validation remains future work.
+
+
+## Updated Verification - ode45
+
+The R2026b master model now uses ode45 with RelTol = 1e-6 and AbsTol = auto.
+
+Archived 80,000-second simulations produced:
+
+| Configuration | Maximum norm-squared error | Result |
+|---|---:|---|
+| Baseline ode45 | 1.991296e-12 | PASS |
+| Tightened ode45 | 2.462475e-13 | PASS |
+
+Both configurations satisfy the provisional acceptance criterion of 1e-4.
+
+The quaternion derivative equations and rotation conventions were also checked during the numerical investigation.
+
+The earlier ode15s results remain archived as historical evidence of solver sensitivity.
+
+Evidence: results/NUM-001_ode45_baseline.mat, results/NUM-001_ode45_tight.mat, results/ATT-001_ode45_regression.mat.

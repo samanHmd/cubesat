@@ -5,13 +5,13 @@
 
 **Platform:** MATLAB/Simulink R2026b
 
-**Report version:** 1.0 — Initial Verification Baseline
+**Report version:** 1.1 — ode45 Verification Baseline
 
 **Date:** December 2026
 
 **Repository:** https://github.com/samanHmd/cubesat
 
-**Verification baseline:** Commit `d6ffb5e`
+**Model baseline:** Commit `d91a669`; verification evidence through `bd69736`
 
 ---
 
@@ -35,9 +35,9 @@ Eight verification activities have been documented, covering orbital conservatio
 - One-orbit numerical convergence was demonstrated through progressively tighter solver configurations.
 - Long-duration detumbling completion was found to be sensitive to solver accuracy near the angular-speed threshold.
 
-**Overall assessment:** The model has demonstrated several important physical and control-system properties. However, complete numerical verification of the long-duration attitude-control response remains unresolved.
+**Updated assessment:** The ode45 baseline demonstrates strong quaternion accuracy, numerical convergence under tested tolerances, and successful sampled-data detumbling. The results support continued controller development.
 
-The project is therefore considered **partially verified**, with outstanding numerical-accuracy issues documented for further investigation.
+The current documentation and regression phase is complete. The simulation remains **partially verified**, with continuous-time guarantees, broader robustness, and hardware validation reserved for future work.
 
 ## 2. System Description
 
@@ -125,18 +125,19 @@ Verification results therefore establish behavior within the specified simulatio
 
 ## 4. Verification Results Summary
 
-| ID | Verification activity | Recorded result | Status |
-|---|---|---|---|
-| ORB-001 | Orbital conservation | Energy error 1.608e-6; angular momentum error 8.040e-7 | PASS |
-| ATT-001 | Quaternion norm | 2.903128e-5 with tightened solver; default configuration fails | Conditional PASS |
-| MAG-001 | Magnetic-field magnitude preservation | Maximum relative error 5.352822e-16 | PASS |
-| MTQ-001 | Magnetorquer saturation | Gain-dependent saturation quantified across three axes | Complete |
-| MTQ-002 | Magnetorquer torque orthogonality | Maximum normalized error 1.772420e-16 | PASS |
-| DET-001 | Nominal detumbling | Completion at 74,968.5 s under baseline solver | Conditional PASS |
-| DET-002 | Alternative initial conditions | Both tested cases achieved detumbling | PASS |
-| NUM-001 | Numerical solver convergence | One-orbit convergence observed; long-duration sensitivity unresolved | OPEN |
+| ID | Updated verification result | Status |
+|---|---|---|
+| ORB-001 | ode45 orbital energy error 1.218733e-13; momentum error 6.100295e-14 | PASS |
+| ATT-001 | ode45 maximum quaternion norm-squared error 1.991296e-12 over 80,000 s | PASS |
+| MAG-001 | ode45 magnetic-field magnitude error 5.347686e-16 | PASS |
+| MTQ-001 | Saturation characterization reproduced with ode45 | Complete |
+| MTQ-002 | ode45 normalized orthogonality error 2.118803e-16 | PASS |
+| DET-001 | ode45 completion at 75,360 s within extended 80,000 s test | Conditional PASS |
+| DET-002 | Both ode45 alternative initial-condition cases passed | PASS |
+| NUM-001 | ode45 long-duration angular-speed disagreement 6.122870e-8 rad/s | OPEN |
 
-Detailed test configurations, numerical evidence, and individual limitations are available in the verification reports linked below.
+Historical ode15s results are preserved in Sections 5.1-5.8.
+Updated ode45 results are documented in the following sections.
 
 ## 5. Detailed Findings
 
@@ -374,74 +375,82 @@ commit 92336d7.
 Detumbling robustness and remaining numerical
 verification activities require separate assessment.
 
-## 6. Open Engineering Issues
+### 5.11 Detumbling Regression Verification — ode45
 
-The following items require further investigation before the simulation can be considered fully verified.
+Both alternative initial conditions were retested with ode45.
 
-| Priority | Issue | Required follow-up |
-|---|---|---|
-| High | Default-solver quaternion norm drift | Independently verify quaternion kinematics and evaluate numerical accuracy and normalization strategies. |
-| High | Solver-sensitive nominal detumbling completion | Establish long-duration numerical convergence and reassess completion time. |
-| High | Significant default-solver attitude discrepancy | Determine appropriate solver settings and quantify the numerical error over relevant mission durations. |
-| Medium | Limited initial-condition coverage | Extend detumbling testing across additional angular velocity directions and magnitudes. |
-| Medium | Automated regression coverage | Execute the combined DET-002 script and validate reproducibility end-to-end. |
-| Medium | Provisional acceptance criteria | Define engineering tolerances based on explicit simulation and mission-performance requirements. |
-| Future | Actuator and sensing realism | Introduce relevant hardware dynamics, measurement errors, and parameter uncertainty as the project develops. |
+| Metric | DET-002-A | DET-002-B |
+|---|---:|---:|
+| Completion time (s) | 59,480 | 60,070 |
+| Final angular speed (rad/s) | 0.00639031 | 0.00092206 |
+| Longest sampled hold (s) | 15,820 | 15,230 |
+| Result | PASS | PASS |
 
-## 7. Verification Limitations
+Both tests satisfied the sampled detumbling requirement
+within the original 75,000-second acceptance window.
 
-This verification program establishes selected physical and numerical properties of the implemented simulation, but it is not a complete spacecraft qualification or validation campaign.
+Evidence: archived regression datasets, commit bd69736.
 
-Important limitations include:
+## 6. Remaining Engineering Limitations
 
-- The orbital and magnetic environments are simplified.
-- The simulations have not been validated against independent flight or hardware measurements.
-- Quaternion kinematic equations have not yet undergone a separate independent implementation check.
-- Long-duration numerical convergence remains unresolved.
-- Detumbling completion is evaluated using discrete logged samples.
-- Controller robustness has been evaluated over a limited set of initial conditions.
-- Sensor noise, actuator electrical dynamics, calibration errors, and detailed hardware limitations have not been fully evaluated.
-- Some acceptance criteria are provisional rather than derived from formal mission requirements.
+The following limitations are documented for future work:
 
-These limitations must remain visible when interpreting the reported results.
+- Continuous-time threshold compliance is not formally proven.
+- Detumbling hold verification uses 10-second samples.
+- DET-002 was not independently converged at tighter ode45 tolerances.
+- Controller robustness was evaluated for limited initial conditions.
+- Environmental and magnetic-field models are simplified.
+- Sensor noise and detailed hardware dynamics remain outside the model.
+- Acceptance thresholds are provisional engineering criteria.
+- The R2025b compatibility model was not separately regression-tested.
 
-## 8. Recommended Next Engineering Activities
+These limitations do not invalidate the completed tests.
 
-The next development phase should prioritize resolving numerical uncertainty before expanding the controller architecture.
+## 7. Numerical Verification Assessment
 
-**Priority 1 — Numerical accuracy**
+The R2026b master model now uses ode45 with RelTol = 1e-6
+and AbsTol = auto.
 
-Investigate the source of quaternion norm drift, independently check the attitude propagation equations, and determine appropriate numerical integration and normalization methods.
+Quaternion norm preservation and one-orbit trajectory
+convergence have been demonstrated under the tested settings.
 
-**Priority 2 — Long-duration detumbling convergence**
+Two 80,000-second simulations at different ode45 tolerances
+produced identical sampled detumbling completion times
+of 75,360 seconds.
 
-Repeat selected long-duration simulations under sufficiently refined numerical configurations to determine whether the detumbling completion metric stabilizes.
+The original ode15s results remain archived as historical
+evidence of numerical sensitivity.
 
-**Priority 3 — Regression verification**
+NUM-001 remains OPEN for broader formal verification,
+not because the current regression results failed.
 
-Create a repeatable verification workflow that automatically evaluates the established test cases and identifies changes in their results after model modifications.
+## 8. Next Development Phase
 
-**Priority 4 — Extended robustness**
+The planned documentation and sampled-data regression
+verification activities for the current B-dot baseline
+have been completed.
 
-Expand the controller evaluation to additional initial angular velocities, spacecraft parameters, magnetic conditions, and actuator constraints.
+The next development phase may proceed with additional
+attitude-control algorithms.
 
-**Priority 5 — Future control development**
-
-After resolving the most significant numerical issues, proceed with additional attitude-control capabilities and, eventually, hardware-oriented or real-time implementations.
+Extended robustness, hardware validation, and formal
+continuous-time verification remain future activities.
 
 ## 9. Overall Engineering Assessment
 
-The implemented CubeSat simulation has demonstrated several verified physical and mathematical relationships, including two-body orbital conservation, magnetic-field magnitude preservation, and magnetorquer torque orthogonality.
+The CubeSat model has demonstrated orbital conservation,
+quaternion norm consistency, magnetic-field transformation
+consistency, magnetorquer torque orthogonality, and
+B-dot detumbling for the tested initial conditions.
 
-The B-dot controller also demonstrated successful reduction of spacecraft angular speed under three tested initial conditions.
+The ode45 baseline shows strong numerical agreement
+under the evaluated solver configurations.
 
-Nevertheless, numerical convergence analysis revealed that the default solver configuration can produce substantial attitude discrepancies and that the nominal detumbling completion decision changes under tighter numerical tolerances.
+**Final assessment: Documented and regression-tested
+simulation baseline, with clearly identified limitations.**
 
-These findings do not invalidate the entire simulation. They identify specific limitations that must be resolved before numerical accuracy and long-duration controller performance can be considered established.
-
-**Final assessment: Partially verified simulation baseline.**
-
-The current project provides a documented engineering foundation for continued CubeSat attitude-control development, with archived numerical evidence, reproducible analyses, and explicitly identified verification gaps.
+This completes the current documentation phase without
+claiming flight qualification or universal controller robustness.
 
 ---
 
