@@ -306,6 +306,38 @@ This demonstrates that the binary detumbling completion result is sensitive to n
 
 **Evidence:** [NUM-001 Verification Report](NUM-001_numerical_convergence.md)
 
+### 5.9 Updated Solver Verification — ode45
+
+A subsequent investigation identified ode45 as a more
+numerically reliable solver for the current model.
+At RelTol = 1e-6 and AbsTol = auto, the maximum
+quaternion norm-squared error over one orbit was
+1.754819e-12.
+One-orbit convergence against a tighter ode45 solution
+(RelTol = 1e-9, AbsTol = 1e-11) showed:
+
+- Maximum attitude disagreement: 0.000430 degrees.
+- Maximum angular velocity difference: 4.032334e-7 rad/s.
+
+Two 80,000-second detumbling simulations using ode45
+(RelTol = 1e-6 and 1e-8) produced:
+
+- Completion time: 75,360 seconds in both runs.
+- Longest sampled below-target hold: 4,940 seconds.
+- Maximum angular-speed disagreement: 6.122870e-8 rad/s.
+
+The simulation datasets and reproducible MATLAB test
+script have been archived in the repository.
+Following these tests, the R2026b master model's default
+solver was changed to ode45, RelTol = 1e-6,
+AbsTol = auto (commit d91a669).
+Historical results obtained with ode15s remain valid
+as records of their original test configurations.
+The updated solver demonstrates strong numerical
+agreement, but continuous-time detumbling threshold
+compliance and broader regression verification remain
+outstanding.
+
 ## 6. Open Engineering Issues
 
 The following items require further investigation before the simulation can be considered fully verified.
